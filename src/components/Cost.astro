@@ -1,0 +1,52 @@
+---
+import SectionHead from "./SectionHead.astro";
+import Icon from "./Icon.astro";
+import { contacts } from "../data/ucu";
+---
+<section id="vartist" class="section cost" aria-labelledby="vartist-title" data-rec="U-R003">
+  <div class="container grid">
+    <SectionHead id="vartist" title="Вартість і стипендії" note="Для вступників 2026 року." />
+    <div class="content" data-reveal>
+      <dl class="cost__pair">
+        <div class="cost__item">
+          <dt class="cost__big display">165 000</dt>
+          <dd class="cost__text"><strong>гривень на&nbsp;рік</strong> — вартість бакалаврату, однакова для всіх програм.</dd>
+        </div>
+        <div class="cost__item">
+          <dt class="cost__big display">кожен другий</dt>
+          <dd class="cost__text"><strong>першокурсник</strong> отримує соціальну стипендію — повну або часткову — з Фонду підтримки студентів.</dd>
+        </div>
+      </dl>
+      <div class="cost__foot">
+        <ul class="cost__notes">
+          <li>Академічна стипендія — 50% оплати. Її дають не на вступі, а за успішністю в навчанні.</li>
+          <li>Магістратура — від 140&nbsp;000 грн на рік, ціна вказана в кожній програмі.</li>
+        </ul>
+        <a class="btn btn--outline" href={contacts.telegram.href} rel="noopener"><Icon name="telegram" /> Запитати про стипендію</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cost__pair { margin: 0; display: grid; gap: var(--s-6); }
+  .cost__item { display: grid; gap: var(--s-3); }
+  .cost__big {
+    font-size: var(--fs-number); line-height: 0.9; letter-spacing: -0.02em;
+    color: var(--color-accent-strong); font-variant-numeric: lining-nums; white-space: nowrap;
+  }
+  .cost__item:last-child .cost__big { white-space: normal; }
+  .cost__text { margin: 0; font-size: var(--fs-m); line-height: 1.4; max-width: 30ch; }
+  .cost__text strong { font-weight: 700; }
+  .cost__foot { margin-top: var(--s-7); padding-top: var(--s-5); border-top: 1px solid var(--color-line); display: grid; gap: var(--s-5); align-items: start; }
+  .cost__notes { display: grid; gap: var(--s-3); color: var(--color-muted); max-width: 56ch; }
+  .cost__foot .btn { justify-self: start; }
+  @media (min-width: 1024px) {
+    .cost__item { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: end; gap: var(--s-6); }
+    .cost__text { padding-bottom: 0.6em; }
+    .cost__foot { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  }
+  @media (max-width: 1023px) {
+    .cost__big { font-size: clamp(3.5rem, 17vw, 7rem); }
+  }
+</style>

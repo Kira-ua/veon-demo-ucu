@@ -1,0 +1,9 @@
+---
+// Placeholder for a client photo that has not been received yet. Fixed ratio (CLS 0); replaced by
+// <Picture> (AVIF/WebP + srcset, width/height, loading="lazy") when the client sends the photo.
+interface Props { ratio: "3x2" | "16x9"; caption: string; class?: string }
+const { ratio, caption, class: cls } = Astro.props;
+---
+<figure class:list={["slot", `slot--${ratio}`, cls]} data-slot={ratio} data-rec="P-R001,P-R006">
+  <figcaption>{caption}</figcaption>
+</figure>

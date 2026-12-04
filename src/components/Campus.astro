@@ -1,0 +1,42 @@
+---
+import SectionHead from "./SectionHead.astro";
+import FutureLink from "./FutureLink.astro";
+import ImageSlot from "./ImageSlot.astro";
+import { campusPlaces, addresses, future } from "../data/ucu";
+---
+<section id="kampus" class="section campus" aria-labelledby="kampus-title">
+  <div class="container grid">
+    <SectionHead id="kampus" title="Де вчаться і живуть" note="Університетське містечко, вул. Козельницька, 2." />
+    <div class="content campus__body" data-reveal>
+      <ImageSlot ratio="3x2" caption="Зображення клієнта — Університетське містечко" class="campus__photo" />
+      <div class="campus__list">
+        <h3 class="campus__h3">Університетське містечко</h3>
+        <ul>
+          {campusPlaces.map((p) => (
+            <li class="place">
+              <span class="place__name">{p.name}</span>
+              <span class="place__note">{p.note}</span>
+            </li>
+          ))}
+          <li class="place">
+            <span class="place__name">Юридична адреса</span>
+            <span class="place__note">{addresses.legal}</span>
+          </li>
+        </ul>
+        <FutureLink note={future} class="campus__more">Кампус і життя студентів</FutureLink>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .campus__body { display: grid; gap: var(--s-6); }
+  @media (min-width: 1024px) {
+    .campus__body { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: start; gap: var(--s-6); }
+  }
+  .campus__h3 { font-family: var(--font-display); font-size: var(--fs-l); line-height: 1.15; margin-bottom: var(--s-4); }
+  .place { display: grid; gap: var(--s-1); padding-block: var(--s-3); border-top: 1px solid var(--color-line); }
+  .place__name { font-weight: 700; }
+  .place__note { color: var(--color-muted); font-size: var(--fs-xs); line-height: 1.4; }
+  .campus__list :global(.campus__more) { margin-top: var(--s-4); min-height: var(--tap); font-weight: 700; color: var(--color-accent); }
+</style>

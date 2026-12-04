@@ -1,0 +1,34 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/ucu-logo-white.png";
+import FutureLink from "./FutureLink.astro";
+import { future } from "../data/ucu";
+const pages = ["Про університет", "Вступ", "Бакалаврат", "Магістратура", "Аспірантура", "Факультети та інститути", "Новини", "Підтримати УКУ", "Політика конфіденційності"];
+---
+<footer class="footer on-accent">
+  <div class="container footer__inner">
+    <a class="footer__brand" href="#top" aria-label="Український католицький університет — на початок сторінки">
+      <Image src={logo} alt="" width={115} height={45} densities={[1, 2]} loading="lazy" />
+    </a>
+    <nav class="footer__nav" aria-label="Розділи сайту">
+      <ul>
+        {pages.map((p) => <li><FutureLink note={future}>{p}</FutureLink></li>)}
+      </ul>
+    </nav>
+    <p class="footer__legal">Заклад вищої освіти «Український католицький університет», ЄДРПОУ 26205857</p>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--color-accent); color: var(--color-on-accent); padding-bottom: var(--s-6); }
+  .footer__inner { display: grid; gap: var(--s-5); padding-top: var(--s-6); border-top: 1px solid var(--color-on-accent-soft); }
+  .footer__brand { display: inline-flex; min-height: var(--tap); align-items: center; justify-self: start; }
+  .footer__brand img { width: 115px; height: auto; }
+  .footer__nav ul { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); }
+  .footer__nav :global(.future-link) { min-height: var(--tap); font-size: var(--fs-xs); }
+  .footer__legal { font-size: var(--fs-xs); color: var(--color-on-accent-soft); }
+  @media (min-width: 1024px) {
+    .footer__inner { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s-7); align-items: start; }
+    .footer__legal { grid-column: 2; }
+  }
+</style>

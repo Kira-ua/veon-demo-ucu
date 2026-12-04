@@ -1,0 +1,35 @@
+---
+import SectionHead from "./SectionHead.astro";
+import FutureLink from "./FutureLink.astro";
+import { future } from "../data/ucu";
+---
+<section id="chomu" class="section chronicle" aria-labelledby="chomu-title">
+  <div class="container grid">
+    <SectionHead id="chomu" title="Від ЛБА до УКУ: майже 100 років" />
+    <div class="content" data-reveal>
+      <p class="chronicle__text">
+        <span class="yr">1928/29</span> — у Львові відкривається Богословська академія.
+        <span class="yr">1994</span> — її відновлюють.
+        <span class="yr">2002</span> — вона стає Українським католицьким університетом.
+        <span class="yr">2026</span> — понад 1&nbsp;600 заяв, 477 першокурсників, середній бал 171,4; понад 80% обрали УКУ першим пріоритетом.
+        Сьогодні — близько 2&nbsp;400 студентів і 9&nbsp;000 випускників.
+        <span class="yr">2030</span> — «Університет, який служить».
+      </p>
+      <p class="chronicle__more">
+        <FutureLink note={future}>Стратегія 2030</FutureLink>
+        <FutureLink note={future}>Про університет</FutureLink>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .chronicle__text {
+    font-family: var(--font-display); font-weight: 500; font-size: var(--fs-l); line-height: 1.35;
+    max-width: 36ch; color: var(--color-text); text-wrap: pretty;
+  }
+  @media (min-width: 1024px) { .chronicle__text { font-size: clamp(1.75rem, 1rem + 1.2vw, 2.25rem); } }
+  .yr { font-weight: 700; color: var(--color-accent); font-variant-numeric: lining-nums; white-space: nowrap; }
+  .chronicle__more { margin-top: var(--s-6); display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); }
+  .chronicle__more :global(.future-link) { min-height: var(--tap); font-weight: 700; color: var(--color-accent); }
+</style>

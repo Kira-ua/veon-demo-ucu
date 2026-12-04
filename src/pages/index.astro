@@ -1,0 +1,62 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Programs from "../components/Programs.astro";
+import Cost from "../components/Cost.astro";
+import Chronicle from "../components/Chronicle.astro";
+import Admission from "../components/Admission.astro";
+import Campus from "../components/Campus.astro";
+import News from "../components/News.astro";
+import Support from "../components/Support.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import { socials } from "../data/ucu";
+
+const title = "Український католицький університет (УКУ) у Львові";
+const description = "Програми, вартість і стипендії, вступ до УКУ у Львові. Центр абітурієнта: Telegram @UCUadmission і +38 097 015-34-36.";
+
+// E-R009: CollegeOrUniversity with contacts and confirmed socials only
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollegeOrUniversity",
+  name: "Український католицький університет",
+  alternateName: "УКУ",
+  foundingDate: "2002",
+  telephone: "+380322409940",
+  email: "info@ucu.edu.ua",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "вул. Іларіона Свєнціцького, 17",
+    addressLocality: "Львів",
+    postalCode: "79011",
+    addressCountry: "UA",
+  },
+  contactPoint: [{
+    "@type": "ContactPoint",
+    contactType: "admissions",
+    telephone: "+380970153436",
+    availableLanguage: ["uk"],
+  }],
+  sameAs: socials.map((s) => s.href),
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" is:inline data-rec="E-R009" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero />
+  <div class="rubric-wrap" data-rubric>
+    <span class="rubric-line" aria-hidden="true"><span class="rubric-line__fill"></span></span>
+    <Programs />
+    <Cost />
+    <Chronicle />
+    <Admission />
+    <Campus />
+    <News />
+    <Support />
+  </div>
+  <Contacts />
+  <Footer slot="footer" />
+  <MobileBar slot="footer" />
+</Base>

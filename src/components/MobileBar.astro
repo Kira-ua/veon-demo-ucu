@@ -1,0 +1,21 @@
+---
+import Icon from "./Icon.astro";
+import { contacts } from "../data/ucu";
+---
+<div class="mbar" data-bar data-rec="U-R004,U-R007">
+  <a class="btn btn--primary" href={contacts.telegram.href} rel="noopener"><Icon name="telegram" /> Telegram</a>
+  <a class="btn btn--outline" href={contacts.admissionPhone.href}><Icon name="phone" /> Подзвонити</a>
+</div>
+
+<style>
+  .mbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; height: var(--bar-h);
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); align-items: center;
+    padding: 0 var(--gutter); background: var(--color-bg); border-top: 1px solid var(--color-line);
+    transition: transform 260ms var(--ease-out);
+  }
+  .mbar .btn { padding: 0 var(--s-3); }
+  :global(.js) .mbar:not(.is-shown) { transform: translateY(100%); }
+  :global(.menu-open) .mbar { transform: translateY(100%); }
+  @media (min-width: 1024px) { .mbar { display: none; } }
+</style>

@@ -1,0 +1,60 @@
+---
+import Icon from "./Icon.astro";
+import { contacts, addresses, socials } from "../data/ucu";
+---
+<section id="kontakty" class="colophon on-accent" aria-labelledby="kontakty-title" data-rec="U-R004,S-R005">
+  <div class="container grid">
+    <div class="margin colophon__head">
+      <h2 class="colophon__title" id="kontakty-title">Центр абітурієнта на зв’язку</h2>
+      <a class="btn btn--primary colophon__cta" href={contacts.telegram.href} rel="noopener"><Icon name="telegram" /> Написати приймальній</a>
+    </div>
+    <div class="content colophon__cols">
+      <div class="col">
+        <h3 class="col__h3">Центр абітурієнта</h3>
+        <ul class="col__list">
+          <li><a href={contacts.telegram.href} rel="noopener">Telegram {contacts.telegram.label}</a></li>
+          <li><a href={contacts.admissionPhone.href}>{contacts.admissionPhone.label}</a></li>
+          <li><a href={contacts.email.href}>{contacts.email.label}</a> <span class="col__note">загальна пошта</span></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3 class="col__h3">Університет</h3>
+        <ul class="col__list">
+          <li><a href={contacts.generalPhone.href}>{contacts.generalPhone.label}</a></li>
+          <li><span class="col__addr">{addresses.legal}</span></li>
+          <li><span class="col__addr">Університетське містечко: {addresses.campus}</span></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3 class="col__h3">Бізнес-школа УКУ</h3>
+        <ul class="col__list">
+          <li><a href={contacts.businessPhone.href}>{contacts.businessPhone.label}</a></li>
+          <li><span class="col__addr">{addresses.business}</span></li>
+        </ul>
+      </div>
+      <div class="col col--social">
+        <h3 class="col__h3">Соцмережі</h3>
+        <ul class="col__list col__list--row">
+          {socials.map((s) => <li><a href={s.href} rel="noopener">{s.name}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .colophon { background: var(--color-accent); color: var(--color-on-accent); padding-block: var(--section-y); }
+  .colophon__head { display: grid; gap: var(--s-5); justify-items: start; align-content: start; }
+  .colophon__title { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h2); max-width: 12ch; line-height: var(--lh-head); }
+  .colophon__cols { display: grid; gap: var(--s-6); margin-top: var(--s-6); }
+  @media (min-width: 768px) { .colophon__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } .col--social { grid-column: 1 / -1; } }
+  @media (min-width: 1200px) { .colophon__cols { margin-top: 0; } .colophon__head { padding-left: var(--s-5); } }
+  .col__h3 { font-family: var(--font-display); font-size: var(--fs-m); line-height: 1.2; margin-bottom: var(--s-3); padding-bottom: var(--s-2); border-bottom: 1px solid var(--color-on-accent-soft); }
+  .col__list { display: grid; gap: var(--s-1); }
+  .col__list a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 700; color: var(--color-on-accent); }
+  .col__list a:hover { color: var(--color-bg); }
+  .col__note, .col__addr { color: var(--color-on-accent-soft); font-size: var(--fs-xs); line-height: 1.4; }
+  .col__note { display: block; margin-top: calc(-1 * var(--s-2)); }
+  .col__addr { display: block; padding-block: var(--s-1); }
+  .col__list--row { display: flex; flex-wrap: wrap; gap: 0 var(--s-6); }
+</style>

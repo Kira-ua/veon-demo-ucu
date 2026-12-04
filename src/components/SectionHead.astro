@@ -1,0 +1,11 @@
+---
+// Rubric heading in the margin column (1–3); sticky on desktop, above the content on phones.
+interface Props { title: string; id: string; note?: string }
+const { title, id, note } = Astro.props;
+---
+<div class="margin section__head">
+  <div class="section__sticky">
+    <h2 class="section__title" id={`${id}-title`}>{title}</h2>
+    {note && <p class="section__note">{note}</p>}
+  </div>
+</div>

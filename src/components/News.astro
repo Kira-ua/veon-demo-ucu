@@ -1,0 +1,46 @@
+---
+import SectionHead from "./SectionHead.astro";
+import FutureLink from "./FutureLink.astro";
+import ImageSlot from "./ImageSlot.astro";
+import { news, future } from "../data/ucu";
+const [lead, ...rest] = news;
+---
+<section id="novyny" class="section news" aria-labelledby="novyny-title" data-rec="U-R006">
+  <div class="container grid">
+    <SectionHead id="novyny" title="Новини УКУ" />
+    <div class="content news__body" data-reveal>
+      <article class="news__lead">
+        <ImageSlot ratio="16x9" caption="Зображення клієнта — фото до новини" />
+        <h3 class="news__title news__title--lead"><FutureLink note={future}>{lead.title}</FutureLink></h3>
+        {"text" in lead && <p class="news__text">{lead.text}</p>}
+      </article>
+      <div class="news__side">
+        {rest.map((n) => (
+          <article class="news__item">
+            <h3 class="news__title"><FutureLink note={future}>{n.title}</FutureLink></h3>
+          </article>
+        ))}
+        <p class="news__all">
+          <FutureLink note={future}>Усі новини</FutureLink>
+          <FutureLink note={future}>Календар подій</FutureLink>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .news__body { display: grid; gap: var(--s-6); }
+  @media (min-width: 1024px) { .news__body { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--s-6); align-items: start; } }
+  .news__lead { display: grid; gap: var(--s-4); }
+  .news__title { font-family: var(--font-display); font-size: var(--fs-m); line-height: 1.2; text-wrap: pretty; }
+  .news__title--lead { font-size: var(--fs-l); }
+  .news__title :global(.future-link) { display: inline; text-decoration-color: transparent; }
+  .news__title :global(.future-link:hover), .news__title :global(.future-link:focus-visible) { text-decoration-color: currentColor; }
+  .news__text { color: var(--color-muted); max-width: 52ch; }
+  .news__side { display: grid; gap: 0; }
+  .news__item { padding-block: var(--s-4); border-top: 1px solid var(--color-line); }
+  .news__item:first-child { border-top: var(--rule) solid var(--color-accent); }
+  .news__all { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); padding-top: var(--s-4); border-top: 1px solid var(--color-line); }
+  .news__all :global(.future-link) { min-height: var(--tap); font-weight: 700; color: var(--color-accent); }
+</style>

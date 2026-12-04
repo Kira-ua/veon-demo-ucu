@@ -1,0 +1,82 @@
+---
+import Icon from "./Icon.astro";
+import { contacts } from "../data/ucu";
+---
+<section id="hero" class="hero" data-rec="U-R001,P-R002,E-R005,G-R003,MA-R001" data-hero>
+  <div class="container grid hero__grid">
+    <div class="margin hero__imprint">
+      <span class="hero__city display">Львів</span>
+      <span class="hero__place">Університетське містечко, Козельницька, 2</span>
+    </div>
+    <h1 class="content hero__title" data-rec="E-R003">
+      <span class="hero__line">Український</span>
+      <span class="hero__line">католицький</span>
+      <span class="hero__line">університет</span>
+    </h1>
+    <div class="margin hero__rule" aria-hidden="true"></div>
+    <div class="content hero__body">
+      <p class="lead hero__lead">Бакалаврат, магістратура й аспірантура у Львові — у спільноті з родоводом від 1928 року</p>
+      <div class="hero__actions" data-rec="U-R004">
+        <a class="btn btn--primary hero__tg" href={contacts.telegram.href} rel="noopener">
+          <Icon name="telegram" /> Написати приймальній
+        </a>
+        <a class="btn btn--outline hero__call-m" href={contacts.admissionPhone.href}>
+          <Icon name="phone" /> Подзвонити: {contacts.admissionPhone.short}
+        </a>
+        <a class="hero__phone" href={contacts.admissionPhone.href}>
+          <span class="hero__phone-num">{contacts.admissionPhone.label}</span>
+          <span class="small muted">Центр абітурієнта</span>
+        </a>
+        <a class="text-link hero__more" href="#programy">Обрати програму <Icon name="down" /></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: var(--s-6); }
+  .hero__grid { row-gap: 0; }
+  .hero__imprint { margin-bottom: var(--s-3); }
+  .hero__city { display: block; font-size: var(--fs-m); color: var(--color-accent); line-height: 1; }
+  .hero__place { display: none; }
+  .hero__rule { display: none; }
+  .hero__title {
+    font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h1);
+    line-height: var(--lh-tight); letter-spacing: -0.01em; color: var(--color-text);
+  }
+  .hero__line { display: block; }
+  .hero__lead { margin-top: var(--s-5); max-width: 30ch; font-size: var(--fs-s); }
+  .hero__actions { margin-top: var(--s-5); display: flex; flex-direction: column; align-items: stretch; gap: var(--s-3); }
+  .hero__phone { display: none; }
+  .hero__call-m, .hero__tg { white-space: nowrap; }
+  .hero__more { align-self: flex-start; }
+
+  /* Effect 1: the title settles — transform only, text is visible from the first frame (LCP is not delayed) */
+  @keyframes settle { from { transform: translateY(var(--settle-y)); } to { transform: none; } }
+  :global(.js) .hero__line, :global(.js) .hero__lead { animation: settle 540ms var(--ease-out) both; }
+  :global(.js) .hero__line:nth-child(2) { animation-delay: 60ms; }
+  :global(.js) .hero__line:nth-child(3) { animation-delay: 120ms; }
+  :global(.js) .hero__lead { animation-delay: 180ms; }
+
+  @media (min-width: 600px) {
+    .hero__actions { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-5); }
+    .hero__more { align-self: center; }
+  }
+  @media (min-width: 1200px) {
+    .hero { padding-block: clamp(3rem, 9vh, 7rem) 0; }
+    .hero__grid { grid-template-rows: auto auto; }
+    .hero__imprint { grid-row: 1; align-self: end; margin: 0; padding-left: var(--s-5); padding-bottom: 0.6em; }
+    .hero__title { grid-row: 1; }
+    .hero__city { display: block; font-size: var(--fs-l); }
+    .hero__place { display: block; margin-top: var(--s-2); color: var(--color-muted); font-size: var(--fs-xs); max-width: 18ch; line-height: 1.35; }
+    .hero__rule { display: block; grid-row: 2; position: relative; margin-top: var(--s-5); }
+    .hero__rule::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--rule); background: var(--color-accent); }
+    .hero__body { grid-row: 2; padding-bottom: clamp(5rem, 14vh, 8rem); }
+    .hero__lead { font-size: var(--fs-m); max-width: 34ch; margin-top: var(--s-6); }
+    .hero__actions { margin-top: var(--s-6); gap: var(--s-6); }
+    .hero__call-m { display: none; }
+    .hero__phone { display: flex; flex-direction: column; text-decoration: none; line-height: 1.25; min-height: var(--tap); justify-content: center; }
+    .hero__phone-num { font-weight: 700; font-size: var(--fs-m); color: var(--color-text); }
+    .hero__phone:hover .hero__phone-num { text-decoration: underline; text-underline-offset: 4px; color: var(--color-accent); }
+  }
+</style>

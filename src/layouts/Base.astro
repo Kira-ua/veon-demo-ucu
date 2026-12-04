@@ -1,0 +1,42 @@
+---
+import "../styles/tokens.css";
+import "../styles/global.css";
+import garamondCyr from "../assets/fonts/eb-garamond-cyrillic-500-normal.woff2?url";
+import ysabeauCyr from "../assets/fonts/ysabeau-office-cyrillic-400-normal.woff2?url";
+
+interface Props { lang: string; title: string; description: string; canonical?: string; }
+const { lang, title, description, canonical } = Astro.props;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" data-rec="E-R004,U-R005" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="uk_UA" />
+    <meta name="theme-color" content="#7F1716" />
+    <meta name="robots" content="noindex" />
+    <link rel="preload" href={garamondCyr} as="font" type="font/woff2" crossorigin data-rec="P-R005" />
+    <link rel="preload" href={ysabeauCyr} as="font" type="font/woff2" crossorigin data-rec="P-R005" />
+    <slot name="head" />
+  </head>
+  <body id="top" data-rec="P-R004,G-R001,MA-R002">
+    <a class="skip-link" href="#main" data-rec="U-R005">{lang.startsWith("uk") ? "До змісту" : lang.startsWith("ru") ? "К содержанию" : "Skip to content"}</a>
+    <slot name="header" />
+    <main id="main"><slot /></main>
+    <slot name="footer" />
+    <script src="../scripts/reveal.ts"></script>
+    <script src="../scripts/page.ts"></script>
+  </body>
+</html>
+
+<style is:global>
+  /* Floor 4: also declared here so the layout folder passes the Hallmark check on its own */
+  html { overflow-x: clip; }
+  body { overflow-x: clip; }
+</style>

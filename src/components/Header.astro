@@ -1,0 +1,112 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/ucu-logo-white.png";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { nav, contacts, future } from "../data/ucu";
+---
+<header class="site-header on-accent" data-header>
+  <div class="site-header__bar container">
+    <a class="brand" href="#top" aria-label="Український католицький університет — на початок сторінки">
+      <Image src={logo} alt="" width={115} height={45} densities={[1, 2]} loading="eager" class="brand__img" />
+    </a>
+
+    <nav class="nav" id="site-nav" aria-label="Головне меню" data-nav>
+      <ul class="nav__list">
+        {nav.map((item) => <li><a class="nav__link" href={item.href}>{item.label}</a></li>)}
+      </ul>
+      <div class="nav__extra">
+        <a class="btn btn--primary nav__tg" href={contacts.telegram.href} rel="noopener">
+          <Icon name="telegram" /> Написати приймальній
+        </a>
+        <a class="nav__phone" href={contacts.admissionPhone.href}>
+          <span class="small">Центр абітурієнта</span>
+          {contacts.admissionPhone.label}
+        </a>
+      </div>
+    </nav>
+
+    <div class="site-header__tools">
+      <FutureLink note={future} class="lang"><span lang="en">ENG</span></FutureLink>
+      <a class="header-phone" href={contacts.admissionPhone.href} data-rec="U-R004">
+        <span class="header-phone__label">Центр абітурієнта</span>
+        <span>{contacts.admissionPhone.label}</span>
+      </a>
+      <a class="btn btn--primary header-cta" href="#kontakty">Зв’язатися</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-btn data-rec="U-R005">
+        <span class="menu-btn__open"><Icon name="menu" /> Меню</span>
+        <span class="menu-btn__close"><Icon name="close" /> Закрити</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--header-full);
+    background: var(--color-accent); color: var(--color-on-accent);
+    transition: transform 260ms var(--ease-out);
+  }
+  .site-header__bar { height: 100%; display: flex; align-items: center; gap: var(--s-5); transition: transform 260ms var(--ease-out); }
+  @media (min-width: 1024px) {
+    :global(.site-header.is-compact) { transform: translateY(-16px); }
+    :global(.site-header.is-compact) .site-header__bar { transform: translateY(8px); }
+  }
+  .brand { display: inline-flex; align-items: center; min-height: var(--tap); flex: none; text-decoration: none; }
+  .brand__img { width: 101px; height: auto; }
+  @media (min-width: 1024px) { .brand__img { width: 115px; } }
+
+  .site-header__tools { margin-left: auto; display: flex; align-items: center; gap: var(--s-4); }
+  .site-header__tools :global(.lang) { min-height: var(--tap); padding-inline: var(--s-2); font-weight: 700; font-size: var(--fs-xs); }
+  .header-phone { white-space: nowrap; display: none; flex-direction: column; text-decoration: none; line-height: 1.2; font-weight: 700; font-size: var(--fs-xs); min-height: var(--tap); justify-content: center; }
+  .header-phone:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+  .header-phone__label { font-weight: 400; color: var(--color-on-accent-soft); }
+  .header-cta { display: none; min-height: var(--tap); }
+
+  .menu-btn {
+    display: none; align-items: center; min-height: var(--tap); min-width: var(--tap); padding: 0 var(--s-3);
+    background: transparent; border: 1.5px solid var(--color-on-accent-soft); border-radius: var(--radius);
+    color: var(--color-on-accent); font-weight: 700; cursor: pointer;
+  }
+  .menu-btn span { display: inline-flex; align-items: center; gap: var(--s-2); }
+  .menu-btn svg { width: 1.25rem; height: 1.25rem; }
+  .menu-btn__close { display: none !important; }
+  .menu-btn[aria-expanded="true"] .menu-btn__open { display: none !important; }
+  .menu-btn[aria-expanded="true"] .menu-btn__close { display: inline-flex !important; }
+  .menu-btn:hover { border-color: var(--color-on-accent); }
+  :global(.js) .menu-btn { display: inline-flex; }
+
+  /* Mobile nav: without scripts it is a plain list under the header bar; with scripts a full-height panel */
+  .nav { display: none; }
+  :global(html:not(.js)) .nav { display: block; position: absolute; top: 100%; left: 0; right: 0; background: var(--color-accent); padding: var(--s-3) var(--gutter); }
+  :global(html:not(.js)) .nav__list { display: flex; flex-wrap: wrap; gap: 0 var(--s-4); }
+  :global(html:not(.js)) .nav__extra { display: none; }
+  :global(.js) .nav.is-open {
+    display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-6);
+    position: fixed; top: var(--header-full); left: 0; right: 0; bottom: 0; overflow-y: auto;
+    background: var(--color-accent); padding: var(--s-6) var(--gutter) var(--s-6);
+    border-top: 1px solid var(--color-on-accent-soft);
+  }
+  .nav.is-open .nav__link { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-xl); line-height: 1.2; min-height: 3.25rem; }
+  .nav__link { display: inline-flex; align-items: center; min-height: var(--tap); text-decoration: none; color: var(--color-on-accent); }
+  .nav__link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+  .nav__extra { display: flex; flex-direction: column; gap: var(--s-4); }
+  .nav__phone { display: flex; flex-direction: column; text-decoration: none; font-weight: 700; font-size: var(--fs-m); line-height: 1.3; }
+  .nav__phone .small { font-weight: 400; color: var(--color-on-accent-soft); }
+
+  @media (min-width: 600px) {
+    .header-cta { display: inline-flex; }
+  }
+  @media (min-width: 1180px) {
+    .menu-btn, :global(.js) .menu-btn { display: none; }
+    .nav, :global(html:not(.js)) .nav { display: block; position: static; padding: 0; background: none; }
+    .nav__list, :global(html:not(.js)) .nav__list { display: flex; gap: var(--s-5); }
+    .nav__extra { display: none; }
+    .nav__link { font-size: 1.0625rem; }
+    .site-header__tools { margin-left: auto; gap: var(--s-5); }
+    .site-header__bar { gap: var(--s-6); }
+  }
+  @media (min-width: 1360px) {
+    .header-phone { display: inline-flex; }
+  }
+</style>

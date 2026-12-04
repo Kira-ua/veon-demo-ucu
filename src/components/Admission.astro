@@ -1,0 +1,51 @@
+---
+import SectionHead from "./SectionHead.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { contacts, future } from "../data/ucu";
+---
+<section id="vstup" class="section admission" aria-labelledby="vstup-title" data-rec="U-R004">
+  <div class="container grid">
+    <SectionHead id="vstup" title="Перший крок — запитання" note="Центр абітурієнта відповідає вступникам і батькам." />
+    <div class="content" data-reveal>
+      <ul class="channels">
+        <li class="channel channel--main">
+          <span class="channel__label">Telegram Центру абітурієнта</span>
+          <a class="btn btn--primary" href={contacts.telegram.href} rel="noopener"><Icon name="telegram" /> Написати приймальній</a>
+        </li>
+        <li class="channel">
+          <span class="channel__label">Телефон Центру абітурієнта</span>
+          <a class="channel__value" href={contacts.admissionPhone.href}><Icon name="phone" /> {contacts.admissionPhone.label}</a>
+        </li>
+        <li class="channel">
+          <span class="channel__label">Загальна пошта університету</span>
+          <a class="channel__value" href={contacts.email.href}><Icon name="mail" /> {contacts.email.label}</a>
+        </li>
+      </ul>
+      <ul class="admission__next">
+        <li><FutureLink note={future}>Строки й документи — сторінка вступу 2027</FutureLink></li>
+        <li><FutureLink note={future}>Підготовчі курси</FutureLink></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .channels { display: grid; gap: var(--s-5); }
+  .channel { display: grid; gap: var(--s-2); justify-items: start; padding-top: var(--s-4); border-top: 1px solid var(--color-line); }
+  .channel--main { border-top: var(--rule) solid var(--color-accent); }
+  .channel__label { font-size: var(--fs-xs); color: var(--color-muted); }
+  .channel__value {
+    display: inline-flex; align-items: center; gap: var(--s-3); min-height: var(--tap);
+    font-family: var(--font-display); font-size: clamp(1.375rem, 6vw, var(--fs-l)); line-height: 1.1; text-decoration: none; color: var(--color-text);
+    white-space: nowrap;
+  }
+  .channel__value :global(svg) { width: 1.5rem; height: 1.5rem; color: var(--color-accent); flex: none; }
+  .channel__value:hover { color: var(--color-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+  @media (min-width: 1024px) {
+    .channels { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); }
+    .channel__value { font-size: clamp(1.375rem, 0.8rem + 0.7vw, 1.75rem); }
+  }
+  .admission__next { margin-top: var(--s-6); display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); }
+  .admission__next :global(.future-link) { min-height: var(--tap); font-weight: 700; }
+</style>

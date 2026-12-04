@@ -1,0 +1,142 @@
+---
+import FutureLink from "./FutureLink.astro";
+import SectionHead from "./SectionHead.astro";
+import Icon from "./Icon.astro";
+import { bachelor, masters, phd, contacts, future } from "../data/ucu";
+const levels = [
+  { id: "bakalavrat", label: "Бакалаврат" },
+  { id: "mahistratura", label: "Магістратура" },
+  { id: "aspirantura", label: "Аспірантура" },
+];
+---
+<section id="programy" class="section programs" aria-labelledby="programy-title" data-rec="U-R002">
+  <div class="container grid">
+    <SectionHead id="programy" title="Що можна вивчати" note="Ціни — для вступників 2026 року, грн на рік." />
+    <div class="content" data-reveal>
+      <div class="levels" data-tabs>
+        <div class="levels__tabs" role="tablist" aria-label="Рівень навчання">
+          {levels.map((l, i) => (
+            <button class="levels__tab" type="button" role="tab" id={`tab-${l.id}`} aria-controls={`panel-${l.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{l.label}</button>
+          ))}
+        </div>
+
+        <div class="levels__panels">
+          <div class="levels__panel is-active" role="tabpanel" id="panel-bakalavrat" aria-labelledby="tab-bakalavrat">
+            <h3 class="levels__h3">Бакалаврат</h3>
+            <p class="levels__lead">
+              <a href="#vartist" class="levels__price">165 000 грн на рік</a> — однаково для всіх програм бакалаврату.
+            </p>
+            <ul class="bach">
+              {bachelor.map((name) => <li><FutureLink note={future} class="bach__item">{name}</FutureLink></li>)}
+            </ul>
+          </div>
+
+          <div class="levels__panel" role="tabpanel" id="panel-mahistratura" aria-labelledby="tab-mahistratura">
+            <h3 class="levels__h3">Магістратура</h3>
+            <p class="levels__lead">Від 140&nbsp;000 грн на рік — ціна в кожній програмі.</p>
+            <ul class="toc" id="toc-masters">
+              {masters.map((m) => (
+                <li class="toc__row">
+                  <span class="toc__name">
+                    <FutureLink note={future}>{m.name}</FutureLink>
+                    {m.grant && <span class="toc__grant">{m.grant}</span>}
+                  </span>
+                  <span class="toc__lead" aria-hidden="true"></span>
+                  <span class="toc__price">{m.price}<span class="visually-hidden"> грн на рік</span></span>
+                </li>
+              ))}
+            </ul>
+            <button class="text-link toc__more" type="button" aria-expanded="false" aria-controls="toc-masters" data-more hidden>
+              <span data-more-label>Показати всі програми</span> <Icon name="down" />
+            </button>
+          </div>
+
+          <div class="levels__panel" role="tabpanel" id="panel-aspirantura" aria-labelledby="tab-aspirantura">
+            <h3 class="levels__h3">Аспірантура</h3>
+            <p class="levels__lead">Програми PhD.</p>
+            <ul class="bach">
+              {phd.map((name) => <li><FutureLink note={future} class="bach__item">{name}</FutureLink></li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="formats">
+        <h3 class="formats__title">Інші формати</h3>
+        <ul class="formats__list">
+          <li>
+            <FutureLink note={future} class="formats__name">Бізнес-школа УКУ</FutureLink>
+            <span class="muted">Магістерські програми, програми розвитку керівників, корпоративні програми</span>
+            <a class="formats__tel" href={contacts.businessPhone.href}>{contacts.businessPhone.label}</a>
+          </li>
+          <li>
+            <FutureLink note={future} class="formats__name">УКУ Онлайн</FutureLink>
+            <span class="muted">Понад 40 онлайн-курсів, частина — з кредитами ECTS</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .levels__tabs { display: none; }
+  .levels__panel + .levels__panel { margin-top: var(--s-7); }
+  .levels__h3 { font-family: var(--font-display); font-size: var(--fs-l); line-height: 1.15; margin-bottom: var(--s-3); }
+  .levels__lead { color: var(--color-muted); margin-bottom: var(--s-5); max-width: 52ch; }
+  .levels__price { color: var(--color-accent); font-weight: 700; }
+
+  /* Tabs only when scripting runs (effect 3: cross-fade, height reserved by stacking panels) */
+  :global(.is-tabs) .levels__tabs {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: var(--s-6);
+    border: 1.5px solid var(--color-accent); border-radius: var(--radius);
+  }
+  @media (min-width: 768px) { :global(.is-tabs) .levels__tabs { display: inline-grid; grid-template-columns: repeat(3, auto); } }
+  .levels__tab {
+    min-height: var(--tap); padding: 0 var(--s-4); background: transparent; border: 0; cursor: pointer;
+    font-weight: 700; font-size: 1rem; color: var(--color-accent);
+    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+  .levels__tab + .levels__tab { border-left: 1.5px solid var(--color-accent); }
+  .levels__tab:hover { background: var(--color-well); }
+  .levels__tab[aria-selected="true"] { background: var(--color-accent); color: var(--color-accent-ink); }
+  .levels__tab:focus-visible { outline-offset: -6px; outline-color: var(--color-on-accent-soft); }
+  .levels__tab[aria-selected="false"]:focus-visible { outline-color: var(--color-accent); }
+  @media (min-width: 768px) { .levels__tab { padding: 0 var(--s-5); font-size: var(--fs-s); } }
+
+  /* Panel switch follows a click (user input), so the height change is not counted as layout shift */
+  @keyframes panel-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  :global(.is-tabs) .levels__panel { display: none; margin: 0; }
+  :global(.is-tabs) .levels__panel.is-active { display: block; animation: panel-in var(--dur-swap) var(--ease-out) both; }
+  :global(.is-tabs) .levels__h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .bach { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3) var(--s-6); }
+  @media (min-width: 768px) { .bach { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .bach li { border-top: 1px solid var(--color-line); padding-top: var(--s-3); }
+  .bach :global(.bach__item) { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-m); line-height: 1.2; min-height: var(--tap); }
+  @media (min-width: 1024px) { .bach :global(.bach__item) { font-size: var(--fs-l); } }
+
+  .toc { counter-reset: none; }
+  .toc__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-1); padding-block: var(--s-3); border-top: 1px solid var(--color-line); }
+  .toc__name { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-3); font-family: var(--font-display); font-size: var(--fs-m); line-height: 1.2; }
+  .toc__name :global(.future-link) { min-height: var(--tap); }
+  .toc__grant { font-family: var(--font-body); font-size: var(--fs-xs); font-weight: 700; color: var(--color-accent); }
+  .toc__lead { display: none; }
+  .toc__price { font-weight: 700; font-variant-numeric: lining-nums tabular-nums; color: var(--color-text); white-space: nowrap; }
+  @media (min-width: 768px) {
+    .toc__row { grid-template-columns: minmax(0, max-content) minmax(2rem, 1fr) auto; align-items: baseline; gap: var(--s-3); border-top: 0; padding-block: var(--s-1); }
+    .toc__lead { display: block; border-bottom: 2px dotted var(--color-line); transform: translateY(-0.3em); }
+    .toc__price { font-size: var(--fs-s); }
+  }
+  :global(.js) .toc.is-collapsed .toc__row:nth-child(n + 9) { display: none; }
+  .toc__more { margin-top: var(--s-4); background: none; border: 0; padding: 0; cursor: pointer; }
+  .toc__more[aria-expanded="true"] :global(svg) { transform: rotate(180deg); }
+
+  .formats { margin-top: var(--s-7); padding-top: var(--s-5); border-top: var(--rule) solid var(--color-accent); }
+  .formats__title { font-family: var(--font-display); font-size: var(--fs-l); margin-bottom: var(--s-4); }
+  .formats__list { display: grid; gap: var(--s-5); }
+  @media (min-width: 768px) { .formats__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6); } }
+  .formats__list li { display: flex; flex-direction: column; gap: var(--s-1); }
+  .formats__tel { align-self: flex-start; min-height: var(--tap); display: inline-flex; align-items: center; font-weight: 700; }
+  .formats__list :global(.formats__name) { font-family: var(--font-display); font-size: var(--fs-m); font-weight: 500; min-height: var(--tap); align-self: flex-start; }
+</style>
